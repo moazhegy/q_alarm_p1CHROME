@@ -37,6 +37,16 @@ schedule.every().day.at("06:15").do(play_quran_radio)
 
 # Keep script running
 while True:
+    # Calculate how many seconds until the 06:15 alarm
+    next_run = schedule.idle_seconds()
+    
+    if next_run is None:
+        # No more tasks scheduled
+        break
+    elif next_run > 0:
+        # Sleep until the exact moment it needs to run
+        print(f"Next alarm in {int(next_run // 3600)}h {int((next_run % 3600) // 60)}m. Sleeping...")
+        time.sleep(next_run)
+    
     schedule.run_pending()
-    print("Waiting for scheduled tasks...")
-    time.sleep(5)
+
